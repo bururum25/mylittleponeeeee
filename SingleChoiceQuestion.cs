@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace mylittleponeeeee
+﻿public class SingleChoiceQuestion : Question
 {
-    internal class SingleChoiceQuestion
+    public List<string> WrongAnswers { get; private set; }
+
+    public SingleChoiceQuestion(string text, string correctAnswer, List<string> wrongAnswers)
+        : base(text, correctAnswer)
     {
+        WrongAnswers = wrongAnswers;
     }
+
+    public override bool CheckAnswer(string answer) =>
+        string.Equals(answer, CorrectAnswer, StringComparison.OrdinalIgnoreCase);
 }
