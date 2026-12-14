@@ -1,4 +1,6 @@
-﻿public class QuizManager
+﻿namespace PonyQuiz;
+
+public class QuizManager
 {
     private readonly IQuizStorage _storage;
     private List<Quiz> _quizzes = new();

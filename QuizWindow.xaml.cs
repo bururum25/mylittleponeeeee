@@ -6,7 +6,6 @@ namespace PonyQuiz;
 public partial class QuizWindow : Window
 {
     private readonly QuizSession _session;
-    private readonly RadioButton[] _radios;
 
     public QuizWindow(Quiz quiz)
     {
@@ -17,7 +16,6 @@ public partial class QuizWindow : Window
             MessageBox.Show($"Результат: {correct} из {total}");
             Close();
         };
-        _radios = new RadioButton[4];
         LoadQuestion();
     }
 
@@ -27,24 +25,30 @@ public partial class QuizWindow : Window
         QuestionText.Text = q.Text;
         AnswersList.Items.Clear();
 
-        var options = q is SingleChoiceQuestion sc
-            ? sc.WrongAnswers.Append(sc.CorrectAnswer).OrderBy(_ => Guid.NewGuid()).ToList()
-            : ((MultipleChoiceQuestion)q).CorrectAnswers.Concat(((MultipleChoiceQuestion)q).WrongAnswers)
-                .OrderBy(_ => Guid.NewGuid()).ToList();
-
-        for (int i = 0; i < options.Count; i++)
+        List<string> options = q switch
         {
-            var rb = new RadioButton { Content = options[i], Margin = new Thickness(4) };
-            _radios[i] = rb;
-            AnswersList.Items.Add(rb);
+            SingleChoiceQuestion sc => sc.WrongAnswers.Append(sc.CorrectAnswer).ToList(),
+            MultipleChoiceQuestion mc => mc.CorrectAnswers.Concat(mc.WrongAnswers).ToList(),
+            _ => new List<string>()
+        };
+
+        foreach (var opt in options.OrderBy(_ => Guid.NewGuid()))
+        {
+            AnswersList.Items.Add(new RadioButton
+            {
+                Content = opt,
+                Margin = new Thickness(4)
+            });
         }
     }
 
     private void Answer_Click(object sender, RoutedEventArgs e)
     {
-        var selected = AnswersList.Items.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true);
+        var selected = AnswersList.Items.OfType<RadioButton>()
+            .FirstOrDefault(r => r.IsChecked == true);
         if (selected == null) return;
-        _session.Answer(selected.Content.ToString()!);
+
+        _session.Answer(selected.Content?.ToString() ?? string.Empty);
         FeedbackText.Text = "Ответ принят";
         if (!_session.IsFinished) LoadQuestion();
     }

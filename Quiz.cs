@@ -1,4 +1,6 @@
-﻿public class Quiz
+﻿namespace PonyQuiz;
+
+public class Quiz
 {
     public string Title { get; private set; }
     private readonly List<Question> _questions = new();

@@ -1,7 +1,9 @@
-﻿public class QuizSession
+﻿namespace PonyQuiz;
+
+public class QuizSession
 {
-    public event Action<Question, bool> QuestionAnswered;
-    public event Action<int, int> QuizCompleted; // correct, total
+    public event Action<Question, bool>? QuestionAnswered;
+    public event Action<int, int>? QuizCompleted;
 
     private readonly Quiz _quiz;
     private int _index;

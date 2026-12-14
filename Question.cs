@@ -1,5 +1,7 @@
 ﻿using System.Text.Json.Serialization;
 
+namespace PonyQuiz;
+
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
 [JsonDerivedType(typeof(SingleChoiceQuestion), "single")]
 [JsonDerivedType(typeof(MultipleChoiceQuestion), "multiple")]

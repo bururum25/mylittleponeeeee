@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Викторина" Height="360" Width="500">
     <StackPanel Margin="12">
-        <TextBlock x:Name="QuestionText" FontSize="16" TextWrapping="Wrap" Foreground="#4B1E2F"/>
+        <TextBlock x:Name="QuestionText" FontSize="16" TextWrapping="Wrap"
+                   Foreground="#4B1E2F"/>
         <ItemsControl x:Name="AnswersList" Margin="8"/>
         <TextBlock x:Name="FeedbackText" Foreground="#E75480" Margin="4"/>
         <Button Content="Ответить" Click="Answer_Click" HorizontalAlignment="Center"/>

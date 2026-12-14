@@ -1,11 +1,13 @@
-﻿using System.Text.Json;
+﻿using System.IO;
+using System.Text.Json;
+
+namespace PonyQuiz;
 
 public class JsonQuizStorage : IQuizStorage
 {
     private readonly JsonSerializerOptions _options = new()
     {
-        WriteIndented = true,
-        IncludeFields = false
+        WriteIndented = true
     };
 
     public List<Quiz> Load(string path)

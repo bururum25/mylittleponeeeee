@@ -1,4 +1,6 @@
-﻿public class SingleChoiceQuestion : Question
+﻿namespace PonyQuiz;
+
+public class SingleChoiceQuestion : Question
 {
     public List<string> WrongAnswers { get; private set; }
 
