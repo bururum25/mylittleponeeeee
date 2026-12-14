@@ -1,12 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text.Json.Serialization;
 
-namespace mylittleponeeeee
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(SingleChoiceQuestion), "single")]
+[JsonDerivedType(typeof(MultipleChoiceQuestion), "multiple")]
+public abstract class Question
 {
-    internal class Question
+    public string Text { get; private set; }
+    public string CorrectAnswer { get; protected set; }
+
+    protected Question(string text, string correctAnswer)
     {
+        Text = text;
+        CorrectAnswer = correctAnswer;
     }
+
+    public abstract bool CheckAnswer(string answer);
 }
