@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace mylittleponeeeee
+﻿public interface IQuizStorage
 {
-    internal interface IQuizStorage
-    {
-    }
+    List<Quiz> Load(string path);
+    void Save(List<Quiz> quizzes, string path);
 }
