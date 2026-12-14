@@ -1,24 +1,57 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
-namespace mylittleponeeeee
+namespace PonyQuiz;
+
+public partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    private readonly QuizManager _manager;
+    private const string DataPath = "quizzes.json";
+
+    public MainWindow()
     {
-        public MainWindow()
+        InitializeComponent();
+        _manager = new QuizManager(new JsonQuizStorage());
+        _manager.Load(DataPath);
+
+        if (_manager.Quizzes.Count == 0)
         {
-            InitializeComponent();
+            var quiz = new Quiz("Персонажи");
+            quiz.AddQuestion(new SingleChoiceQuestion(
+                "Как зовут главную пони-единорога?",
+                "Твайлайт Спаркл",
+                new List<string> { "Рарити", "Флаттершай", "Эпплджек" }));
+            _manager.Add(quiz);
+        }
+
+        RefreshList();
+    }
+
+    private void RefreshList()
+    {
+        QuizList.ItemsSource = null;
+        QuizList.ItemsSource = _manager.Quizzes.Select(q => q.Title).ToList();
+    }
+
+    private void StartQuiz_Click(object sender, RoutedEventArgs e)
+    {
+        int idx = QuizList.SelectedIndex;
+        if (idx < 0) { MessageBox.Show("Выбери викторину"); return; }
+        var quiz = _manager.Quizzes[idx];
+        var window = new QuizWindow(quiz) { Owner = this };
+        window.ShowDialog();
+        StatsText.Text = $"Пройдено викторин: {idx + 1}";
+    }
+
+    private void AddQuestion_Click(object sender, RoutedEventArgs e)
+    {
+        int idx = QuizList.SelectedIndex;
+        if (idx < 0) { MessageBox.Show("Выбери викторину"); return; }
+        var dlg = new AddQuestionWindow() { Owner = this };
+        if (dlg.ShowDialog() == true)
+        {
+            _manager.Quizzes[idx].AddQuestion(new SingleChoiceQuestion(
+                dlg.QuestionText, dlg.CorrectAnswer, dlg.WrongAnswers));
+            _manager.Save(DataPath);
         }
     }
 }
