@@ -1,27 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
-namespace mylittleponeeeee
+namespace PonyQuiz;
+
+public partial class AddQuestionWindow : Window
 {
-    /// <summary>
-    /// Логика взаимодействия для AddQuestionWindow.xaml
-    /// </summary>
-    public partial class AddQuestionWindow : Window
+    public string QuestionText => QuestionBox.Text;
+    public string CorrectAnswer => CorrectBox.Text;
+    public List<string> WrongAnswers =>
+        WrongBox.Text.Split(';', StringSplitOptions.RemoveEmptyEntries)
+            .Select(s => s.Trim()).ToList();
+
+    public AddQuestionWindow() => InitializeComponent();
+
+    private void Ok_Click(object sender, RoutedEventArgs e)
     {
-        public AddQuestionWindow()
+        if (string.IsNullOrWhiteSpace(QuestionBox.Text) ||
+            string.IsNullOrWhiteSpace(CorrectBox.Text))
         {
-            InitializeComponent();
+            MessageBox.Show("Заполни вопрос и правильный ответ");
+            return;
         }
+        DialogResult = true;
     }
 }
