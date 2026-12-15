@@ -15,12 +15,43 @@ public partial class MainWindow : Window
 
         if (_manager.Quizzes.Count == 0)
         {
-            var quiz = new Quiz("Персонажи");
-            quiz.AddQuestion(new SingleChoiceQuestion(
+            // Викторина 1: Персонажи
+            var characters = new Quiz("Персонажи");
+            characters.AddQuestion(new SingleChoiceQuestion(
                 "Как зовут главную пони-единорога?",
                 "Твайлайт Спаркл",
                 new List<string> { "Рарити", "Флаттершай", "Эпплджек" }));
-            _manager.Add(quiz);
+            characters.AddQuestion(new SingleChoiceQuestion(
+                "Кто из пони отвечает за погоду и облака?",
+                "Рэйнбоу Дэш",
+                new List<string> { "Эпплджек", "Пинки Пай", "Рарити" }));
+            _manager.Add(characters);
+
+            // Викторина 2: Флаттершай
+            var fluttershy = new Quiz("Флаттершай");
+            fluttershy.AddQuestion(new SingleChoiceQuestion(
+                "Какое животное — лучший друг Флаттершай?",
+                "Кролик Энджел",
+                new List<string> { "Сова", "Черепаха", "Кот" }));
+            fluttershy.AddQuestion(new SingleChoiceQuestion(
+                "Где живёт Флаттершай?",
+                "В домике у леса",
+                new List<string> { "В облачном замке", "На ферме", "В замке Кантерлота" }));
+            fluttershy.AddQuestion(new SingleChoiceQuestion(
+                "Какой элемент гармонии представляет Флаттершай?",
+                "Доброта",
+                new List<string> { "Смелость", "Честность", "Магия" }));
+            fluttershy.AddQuestion(new SingleChoiceQuestion(
+                "Кем Флаттершай мечтает стать / кем работает?",
+                "Ветеринаром / заботится о животных",
+                new List<string> { "Пилотом", "Пекарем", "Библиотекарем" }));
+            fluttershy.AddQuestion(new SingleChoiceQuestion(
+                "Какой цвет шерсти у Флаттершай?",
+                "Жёлтый",
+                new List<string> { "Розовый", "Голубой", "Фиолетовый" }));
+            _manager.Add(fluttershy);
+
+            _manager.Save(DataPath);
         }
 
         RefreshList();
