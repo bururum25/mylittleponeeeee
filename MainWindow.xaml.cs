@@ -13,7 +13,13 @@ public partial class MainWindow : Window
         _manager = new QuizManager(new JsonQuizStorage());
         _manager.Load(DataPath);
 
-        if (_manager.Quizzes.Count == 0)
+        EnsureDefaultQuizzes();
+        RefreshList();
+    }
+
+    private void EnsureDefaultQuizzes()
+    {
+        if (!_manager.Quizzes.Any(q => q.Title == "Персонажи"))
         {
             var characters = new Quiz("Персонажи");
             characters.AddQuestion(new SingleChoiceQuestion(
@@ -24,8 +30,23 @@ public partial class MainWindow : Window
                 "Кто из пони отвечает за погоду и облака?",
                 "Рэйнбоу Дэш",
                 new List<string> { "Эпплджек", "Пинки Пай", "Рарити" }));
+            characters.AddQuestion(new SingleChoiceQuestion(
+                "Кто из пони — фермер и выращивает яблоки?",
+                "Эпплджек",
+                new List<string> { "Рэрити", "Твайлайт Спаркл", "Пинки Пай" }));
+            characters.AddQuestion(new SingleChoiceQuestion(
+                "Кто из пони обожает вечеринки и сладости?",
+                "Пинки Пай",
+                new List<string> { "Флаттершай", "Рэйнбоу Дэш", "Рарити" }));
+            characters.AddQuestion(new SingleChoiceQuestion(
+                "Кто из пони — модельер и носит фиолетовую гриву?",
+                "Рарити",
+                new List<string> { "Эпплджек", "Твайлайт Спаркл", "Пинки Пай" }));
             _manager.Add(characters);
+        }
 
+        if (!_manager.Quizzes.Any(q => q.Title == "Флаттершай"))
+        {
             var fluttershy = new Quiz("Флаттершай");
             fluttershy.AddQuestion(new SingleChoiceQuestion(
                 "Какое животное — лучший друг Флаттершай?",
@@ -48,11 +69,9 @@ public partial class MainWindow : Window
                 "Жёлтый",
                 new List<string> { "Розовый", "Голубой", "Фиолетовый" }));
             _manager.Add(fluttershy);
-
-            _manager.Save(DataPath);
         }
 
-        RefreshList();
+        _manager.Save(DataPath);
     }
 
     private void RefreshList()
