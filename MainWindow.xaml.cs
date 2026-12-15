@@ -15,7 +15,6 @@ public partial class MainWindow : Window
 
         if (_manager.Quizzes.Count == 0)
         {
-            // Викторина 1: Персонажи
             var characters = new Quiz("Персонажи");
             characters.AddQuestion(new SingleChoiceQuestion(
                 "Как зовут главную пони-единорога?",
@@ -27,7 +26,6 @@ public partial class MainWindow : Window
                 new List<string> { "Эпплджек", "Пинки Пай", "Рарити" }));
             _manager.Add(characters);
 
-            // Викторина 2: Флаттершай
             var fluttershy = new Quiz("Флаттершай");
             fluttershy.AddQuestion(new SingleChoiceQuestion(
                 "Какое животное — лучший друг Флаттершай?",
@@ -42,8 +40,8 @@ public partial class MainWindow : Window
                 "Доброта",
                 new List<string> { "Смелость", "Честность", "Магия" }));
             fluttershy.AddQuestion(new SingleChoiceQuestion(
-                "Кем Флаттершай мечтает стать / кем работает?",
-                "Ветеринаром / заботится о животных",
+                "Кем Флаттершай работает?",
+                "Заботится о животных",
                 new List<string> { "Пилотом", "Пекарем", "Библиотекарем" }));
             fluttershy.AddQuestion(new SingleChoiceQuestion(
                 "Какой цвет шерсти у Флаттершай?",
@@ -68,6 +66,11 @@ public partial class MainWindow : Window
         int idx = QuizList.SelectedIndex;
         if (idx < 0) { MessageBox.Show("Выбери викторину"); return; }
         var quiz = _manager.Quizzes[idx];
+        if (quiz.Questions.Count == 0)
+        {
+            MessageBox.Show("В этой викторине пока нет вопросов");
+            return;
+        }
         var window = new QuizWindow(quiz) { Owner = this };
         window.ShowDialog();
         StatsText.Text = $"Пройдено викторин: {idx + 1}";
@@ -83,6 +86,17 @@ public partial class MainWindow : Window
             _manager.Quizzes[idx].AddQuestion(new SingleChoiceQuestion(
                 dlg.QuestionText, dlg.CorrectAnswer, dlg.WrongAnswers));
             _manager.Save(DataPath);
+        }
+    }
+
+    private void AddQuiz_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new AddQuizWindow() { Owner = this };
+        if (dlg.ShowDialog() == true)
+        {
+            _manager.Add(new Quiz(dlg.QuizTitle));
+            _manager.Save(DataPath);
+            RefreshList();
         }
     }
 }

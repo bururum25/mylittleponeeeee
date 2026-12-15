@@ -1,27 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
-namespace mylittleponeeeee
+namespace PonyQuiz;
+
+public partial class AddQuizWindow : Window
 {
-    /// <summary>
-    /// Логика взаимодействия для AddQuizWindow.xaml
-    /// </summary>
-    public partial class AddQuizWindow : Window
+    public string QuizTitle => TitleBox.Text;
+
+    public AddQuizWindow() => InitializeComponent();
+
+    private void Ok_Click(object sender, RoutedEventArgs e)
     {
-        public AddQuizWindow()
+        if (string.IsNullOrWhiteSpace(TitleBox.Text))
         {
-            InitializeComponent();
+            MessageBox.Show("Введи название викторины");
+            return;
         }
+        DialogResult = true;
     }
 }
